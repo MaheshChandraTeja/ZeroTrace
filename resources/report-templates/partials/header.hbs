@@ -1,0 +1,30 @@
+{{!--
+  Partial: header.hbs
+  Inputs:
+    - title: string (required)
+    - subtitle: string (optional)
+  Reads (from @root, if present):
+    - generated_utc: RFC3339 timestamp for "Generated" line
+--}}
+
+<div class="zt-header">
+  <div class="zt-header-left">{{title}}</div>
+  <div class="zt-header-right">
+    {{#if subtitle}}<div class="zt-subtitle">{{subtitle}}</div>{{/if}}
+    {{#if @root.generated_utc}}
+      <div class="zt-meta">Generated {{@root.generated_utc}}</div>
+    {{/if}}
+  </div>
+</div>
+
+<style>
+  .zt-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    border-bottom: 1px solid #e5e7eb; padding: 8px 0 10px 0; margin-bottom: 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  }
+  .zt-header-left { font-size: 18px; font-weight: 700; color: #111827; letter-spacing: .3px; }
+  .zt-header-right { text-align: right; }
+  .zt-subtitle { font-size: 11px; color: #111827; }
+  .zt-meta { font-size: 10px; color: #6b7280; }
+</style>

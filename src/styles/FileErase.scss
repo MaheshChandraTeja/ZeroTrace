@@ -1,0 +1,374 @@
+
+
+.file-erase {
+  container-type: inline-size;
+  container-name: fileErase;
+
+  
+  --fe-surface:    var(--surface);
+  --fe-surface-2:  var(--surface-2);
+  --fe-text:       var(--text);
+  --fe-muted:      var(--muted);
+  --fe-border:     var(--card-border);
+  --fe-border-soft: color-mix(in srgb, var(--card-border) 70%, transparent);
+  --fe-ring:       var(--ring);
+  --fe-shadow:     var(--shadow);
+
+  
+  --fe-accent:     var(--accent);
+  --fe-danger:     #ef4444;
+  --fe-gap:        14px; 
+
+  color: var(--fe-text);
+  position: relative;
+  isolation: isolate;
+}
+
+
+.file-erase::before {
+  content: "";
+  position: absolute;
+  inset: -26px -18px auto -18px;
+  height: 180px;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(72% 90% at 12% 18%, rgba(56, 189, 248, 0.10), transparent 62%),
+    radial-gradient(65% 85% at 92% 0%, rgba(14, 165, 233, 0.08), transparent 62%);
+}
+
+.file-erase > * { position: relative; z-index: 1; }
+
+
+
+.file-erase .card-content {
+  
+  display: flex;
+  flex-direction: column;
+  gap: var(--fe-gap);
+}
+
+
+.file-erase .card-content > * {
+  min-width: 0;
+}
+
+
+.file-erase hr {
+  border: 0;
+  height: 1px;
+  background: var(--fe-border-soft);
+  margin: 2px 0;
+}
+
+
+.file-erase .fe-divider {
+  height: 1px;
+  width: 100%;
+  background: var(--fe-border-soft);
+  border-radius: 999px;
+}
+
+
+.file-erase .field:not(:last-child) { margin-bottom: 0 !important; } 
+.file-erase .label { margin-bottom: 6px; color: var(--fe-text); }
+
+
+
+.fe-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+
+  .subtitle { color: var(--fe-muted); }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: .5rem;
+    min-width: 0;
+  }
+
+  .actions .button {
+    border-radius: 999px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.05);
+    transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease;
+  }
+  .actions .button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 26px rgba(0,0,0,.10);
+  }
+  .actions .button:focus-visible {
+    box-shadow: 0 0 0 3px var(--fe-ring) !important;
+  }
+}
+
+@container fileErase (max-width: 780px) {
+  .fe-header {
+    align-items: start;
+    flex-direction: column;
+
+    .actions {
+      justify-content: flex-start;
+      width: 100%;
+    }
+  }
+}
+
+
+
+.file-erase .card {
+  background: var(--fe-surface);
+  border: 1px solid var(--fe-border);
+  border-radius: 16px;
+  box-shadow: var(--fe-shadow);
+  overflow: hidden;
+}
+
+.file-erase .card-header {
+  background: var(--fe-surface-2);
+  border-bottom: 1px solid var(--fe-border);
+}
+
+.file-erase .card-header-title {
+  font-weight: 850;
+  letter-spacing: -0.01em;
+}
+
+
+
+.file-erase .columns {
+  margin: 0 !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
+  gap: var(--fe-gap);
+  align-items: start;
+}
+
+.file-erase .columns > .column {
+  padding: 0 !important;
+  width: auto !important;
+  flex: none !important;
+  min-width: 0;
+}
+
+@container fileErase (max-width: 980px) {
+  .file-erase .columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+.file-erase .dropzone.card {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--fe-border) 85%, transparent);
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease, background-color .18s ease;
+}
+
+.file-erase .dropzone.card .card-content {
+  padding: 1.25rem;
+}
+
+.file-erase .dropzone.card.is-dragover {
+  border-color: var(--fe-accent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--fe-accent) 10%, transparent),
+    transparent 70%
+  );
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--fe-accent) 26%, transparent);
+  transform: translateY(-1px);
+}
+
+.file-erase .dz-inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+}
+
+.file-erase .dz-inner .icon { font-size: 2.25rem; opacity: .9; }
+.file-erase .dz-inner .texts .title { margin: 0; }
+.file-erase .dz-inner .texts .subtitle { margin: 0; color: var(--fe-muted); }
+
+@container fileErase (max-width: 720px) {
+  .file-erase .dz-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .file-erase .dz-inner .icon {
+    justify-self: center;
+    font-size: 2.55rem;
+  }
+}
+
+
+
+.file-erase .targets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.file-erase .target-pill {
+  max-width: min(56ch, 100%);
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+
+  background: var(--fe-surface-2) !important;
+  border: 1px solid var(--fe-border);
+  border-radius: 999px;
+  color: var(--fe-text);
+}
+
+.file-erase .target-pill .truncate {
+  display: inline-block;
+  max-width: 44ch;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--fe-text);
+}
+
+@container fileErase (max-width: 560px) {
+  .file-erase .target-pill .truncate { max-width: 26ch; }
+}
+
+
+
+.file-erase .input,
+.file-erase .select select,
+.file-erase .textarea {
+  background: var(--fe-surface);
+  color: var(--fe-text);
+  border: 1px solid color-mix(in srgb, var(--fe-border) 92%, transparent);
+  border-radius: 12px;
+  box-shadow: none;
+  transition: box-shadow .12s ease, border-color .12s ease, background-color .12s ease;
+}
+
+.file-erase .input::placeholder,
+.file-erase .textarea::placeholder {
+  color: color-mix(in srgb, var(--fe-muted) 75%, transparent);
+}
+
+.file-erase .input:focus,
+.file-erase .select select:focus,
+.file-erase .textarea:focus {
+  border-color: var(--fe-accent);
+  box-shadow: 0 0 0 3px var(--fe-ring);
+}
+
+
+
+.file-erase .fe-section {
+  padding: 12px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--fe-surface-2), transparent 85%);
+  border: 1px solid color-mix(in srgb, var(--fe-border) 70%, transparent);
+}
+
+.file-erase .fe-section > * + * {
+  margin-top: 10px;
+}
+
+
+
+.file-erase .start-row {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  flex-wrap: wrap;
+}
+
+.file-erase .hold {
+  border-radius: 999px;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.file-erase .hold:disabled { opacity: .7; cursor: not-allowed; }
+.file-erase .hold:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(0,0,0,.14);
+}
+.file-erase .hold:focus-visible {
+  box-shadow: 0 0 0 3px var(--fe-ring) !important;
+}
+
+
+.file-erase .hold-progress {
+  flex: 1 1 220px;
+  max-width: 340px;
+  height: 8px;
+  border-radius: 999px;
+  margin: 0;
+  accent-color: var(--fe-danger);
+}
+
+
+.file-erase .button.is-danger {
+  border-radius: 999px;
+  font-weight: 850;
+}
+
+
+
+.file-erase .notification.is-light {
+  background: var(--fe-surface-2);
+  border: 1px solid var(--fe-border);
+  color: var(--fe-text);
+  border-radius: 14px;
+}
+
+
+
+.file-erase .has-text-muted { color: var(--fe-muted) !important; }
+
+.file-erase .fade-slide-up { opacity: 0; transform: translateY(8px); animation: fe-fade-up .45s ease var(--d,0ms) forwards; }
+.file-erase .fade-in       { opacity: 0; animation: fe-fade-in .25s ease .05s forwards; }
+
+@keyframes fe-fade-up { to { opacity: 1; transform: none; } }
+@keyframes fe-fade-in { to { opacity: 1; } }
+
+@supports not (container-type: inline-size) {
+  @media (max-width: 768px) {
+    .fe-header { align-items: start; flex-direction: column; }
+    .dz-inner { grid-template-columns: 1fr; text-align: center; }
+    .dz-inner .icon { justify-self: center; }
+    .target-pill .truncate { max-width: 28ch; }
+  }
+}
+
+
+
+
+.file-erase {
+  
+  --fe-stack: 16px;
+}
+
+
+.file-erase :where(.card, .box, .message, .notification) {
+  margin: 0;
+}
+
+
+.file-erase :where(.card, .box, .message, .notification) {
+  margin-bottom: var(--fe-stack);
+}
+
+
+.file-erase .columns :where(.card, .box, .message, .notification) {
+  margin-bottom: 0;
+}
+
+
+.file-erase .columns {
+  margin-bottom: var(--fe-stack) !important;
+}
+

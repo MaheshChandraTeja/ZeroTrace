@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "defaults": {
+    "sector_size": 4096,
+    "chunk_size": 4194304,
+    "max_retries": 3,
+    "verify": true
+  },
+  "profiles": [
+    {
+      "id": "Auto",
+      "label": "Auto (Media-Aware)",
+      "engine_profile": "Auto",
+      "description": "Automatically choose SSD purge (firmware/TRIM) or HDD multi-pass wipe.",
+      "options": { "allow_firmware": true, "verify": true, "chunk_size": 4194304, "max_retries": 3 },
+      "features": ["NIST_PURGE", "NIST_CLEAR", "VERIFY_SAMPLE", "TRIM_DISCARD", "AUDIT_LOGS_IMMUTABLE", "SNAPSHOT_PLAN_FINGERPRINT"]
+    },
+    {
+      "id": "SsdFastPurge",
+      "label": "SSD Fast Purge",
+      "engine_profile": "SsdFastPurge",
+      "description": "Prefer firmware purge (NVMe Format / ATA Secure Erase). Fallback to NIST Purge (TRIM/zero-range).",
+      "options": { "allow_firmware": true, "verify": true, "chunk_size": 4194304, "max_retries": 3 },
+      "features": ["NIST_PURGE", "ATA_SECURE_ERASE", "NVME_FORMAT", "TRIM_DISCARD", "VERIFY_SAMPLE", "AUDIT_LOGS_IMMUTABLE", "SNAPSHOT_PLAN_FINGERPRINT"]
+    },
+    {
+      "id": "HddDeepWipe",
+      "label": "HDD Deep Wipe (DoD 3-pass)",
+      "engine_profile": "HddDeepWipe",
+      "description": "Legacy-compatible 3-pass overwrite plus verify.",
+      "options": { "allow_firmware": false, "verify": true, "chunk_size": 4194304, "max_retries": 3 },
+      "features": ["DOD_3PASS", "VERIFY_FULL", "BAD_SECTOR_REMAP", "AUDIT_LOGS_IMMUTABLE", "SNAPSHOT_PLAN_FINGERPRINT"]
+    },
+    {
+      "id": "NistClear",
+      "label": "NIST Clear",
+      "engine_profile": "NistClear",
+      "description": "Single-pass clear with verification for fixed media.",
+      "options": { "allow_firmware": false, "verify": true, "chunk_size": 4194304, "max_retries": 3 },
+      "features": ["NIST_CLEAR", "VERIFY_SAMPLE", "HASH_MANIFEST_PRE", "HASH_MANIFEST_POST", "AUDIT_LOGS_IMMUTABLE", "SNAPSHOT_PLAN_FINGERPRINT"]
+    },
+    {
+      "id": "LegacyGutmann",
+      "label": "Legacy Gutmann (35-pass)",
+      "engine_profile": "LegacyGutmann",
+      "description": "For special cases; slow and generally unnecessary for modern media.",
+      "options": { "allow_firmware": false, "verify": false, "chunk_size": 2097152, "max_retries": 3 },
+      "features": ["VERIFY_SAMPLE", "AUDIT_LOGS_IMMUTABLE", "SNAPSHOT_PLAN_FINGERPRINT"]
+    }
+  ],
+  "feature_bundles": {
+    "ssd_purge": ["NIST_PURGE", "NVME_FORMAT", "ATA_SECURE_ERASE", "TRIM_DISCARD", "VERIFY_SAMPLE", "AUDIT_LOGS_IMMUTABLE", "SNAPSHOT_PLAN_FINGERPRINT"],
+    "hdd_dod": ["DOD_3PASS", "VERIFY_FULL", "BAD_SECTOR_REMAP", "AUDIT_LOGS_IMMUTABLE", "SNAPSHOT_PLAN_FINGERPRINT"],
+    "nist_clear": ["NIST_CLEAR", "VERIFY_SAMPLE", "HASH_MANIFEST_PRE", "HASH_MANIFEST_POST", "AUDIT_LOGS_IMMUTABLE", "SNAPSHOT_PLAN_FINGERPRINT"]
+  },
+  "ui_hints": {
+    "confirm_before_purge": true,
+    "show_temp_and_power": true,
+    "explain_legacy_methods": true
+  }
+}

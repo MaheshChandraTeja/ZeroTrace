@@ -1,0 +1,193 @@
+
+
+.page-devices {
+  color: var(--text);
+  position: relative;
+  isolation: isolate;
+
+  
+  container-type: inline-size;
+  container-name: devicesPage;
+
+  --gap: 16px;
+  --card-radius: 18px;
+  --row-hover: color-mix(in srgb, var(--surface-2) 70%, transparent);
+}
+
+
+.page-devices::before {
+  content: "";
+  position: absolute;
+  inset: -26px -18px auto -18px;
+  height: 200px;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(70% 90% at 12% 18%, rgba(56, 189, 248, 0.10), transparent 62%),
+    radial-gradient(65% 85% at 92% 0%, rgba(14, 165, 233, 0.08), transparent 62%);
+}
+
+.page-devices > * {
+  position: relative;
+  z-index: 1;
+}
+
+
+.page-devices .columns {
+  margin: 0 !important; 
+  display: grid !important;
+  gap: var(--gap);
+  align-items: start;
+
+  
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.page-devices .columns > .column {
+  padding: 0 !important;
+  width: auto !important;
+  flex: none !important;
+  min-width: 0;
+}
+
+
+@container devicesPage (max-width: 980px) {
+  .page-devices .columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.page-devices .devices-card,
+.page-devices .thermals-card,
+.page-devices .card {
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+
+.page-devices .card-header {
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--card-border);
+}
+.page-devices .card-header-title {
+  color: var(--text);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+html[data-theme="dark"] .page-devices .thermals-card .card-header-title,
+html[data-theme="dark"] .page-devices .thermals-card strong {
+  color: var(--text) !important;
+}
+
+
+.page-devices .card-content {
+  padding: 14px;
+}
+
+
+.page-devices .table {
+  background: transparent;
+  width: 100%;
+}
+
+.page-devices .table td,
+.page-devices .table th {
+  vertical-align: middle;
+  border-color: var(--border);
+}
+
+
+.page-devices .table th {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+html[data-theme="dark"] .page-devices .table th {
+  color: var(--text) !important;
+}
+
+
+.page-devices .table tbody tr:hover {
+  background: var(--row-hover);
+}
+
+
+.page-devices .table-container,
+.page-devices .table-wrap,
+.page-devices .table-scroll {
+  overflow: auto;
+  max-width: 100%;
+  scrollbar-gutter: stable;
+}
+
+
+@container devicesPage (max-width: 780px) {
+  .page-devices .devices-card .table,
+  .page-devices .thermals-card .table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-gutter: stable;
+  }
+}
+
+
+.page-devices .tag.is-light {
+  background: var(--surface-2);
+  border: 1px solid var(--card-border);
+  color: var(--text);
+  border-radius: 999px;
+  font-weight: 750;
+}
+
+.page-devices .tag.is-light.is-success {
+  color: #16a34a;
+  border-color: rgba(22, 163, 74, 0.25);
+  background: rgba(22, 163, 74, 0.10);
+}
+
+.page-devices .tag.is-light.is-danger {
+  color: #dc2626;
+  border-color: rgba(220, 38, 38, 0.25);
+  background: rgba(220, 38, 38, 0.10);
+}
+
+.page-devices .tag.is-light.is-warning {
+  color: #d97706;
+  border-color: rgba(245, 158, 11, 0.25);
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.page-devices .tag.is-light.is-info {
+  color: #0284c7;
+  border-color: rgba(14, 165, 233, 0.25);
+  background: rgba(14, 165, 233, 0.10);
+}
+
+
+.page-devices .has-text-grey,
+.page-devices .has-text-grey-light,
+.page-devices .has-text-grey-lighter {
+  color: var(--muted) !important;
+}
+
+
+.page-devices .empty,
+.page-devices .devices-empty,
+.page-devices .has-text-centered.has-text-grey {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  color: var(--muted) !important;
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px dashed color-mix(in srgb, var(--card-border) 70%, transparent);
+  background: linear-gradient(180deg, var(--surface-2), transparent 70%);
+}
+

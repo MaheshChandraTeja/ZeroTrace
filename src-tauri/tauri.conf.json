@@ -1,0 +1,51 @@
+{
+    "$schema":  "https://schema.tauri.app/config/2",
+    "productName":  "ZeroTrace",
+    "version":  "0.1.0",
+    "identifier":  "com.zerotrace.app",
+    "build":  {
+                  "beforeDevCommand":  "vite --host 127.0.0.1 --port 1430",
+                  "beforeBuildCommand":  "pnpm build",
+                  "frontendDist":  "../dependencies",
+                  "devUrl":  "http://127.0.0.1:1430"
+              },
+    "app":  {
+                "windows":  [
+                                {
+                                    "title":  "ZeroTrace",
+                                    "width":  1200,
+                                    "height":  800,
+                                    "resizable":  true,
+                                    "url":  "http://127.0.0.1:1430/"
+                                }
+                            ],
+                "security":  {
+                                 "csp":  null
+                             },
+                "withGlobalTauri":  true
+            },
+    "bundle":  {
+                   "active":  true,
+                   "targets":  "all",
+                   "resources":  [
+                                     "resources/compliance/*.json",
+                                     "resources/report-templates/*.hbs",
+                                     "resources/report-templates/partials/*.hbs",
+                                     "resources/tools/*",
+                                     "resources/tools/windows/*",
+                                     "resources/windows/*"
+                                 ],
+                   "icon":  [
+                                "icons/icon.ico",
+                                "icons/icon-16.png",
+                                "icons/icon-24.png",
+                                "icons/icon-32.png",
+                                "icons/icon-48.png",
+                                "icons/icon-64.png",
+                                "icons/icon-128.png",
+                                "icons/icon-256.png",
+                                "icons/icon-512.png",
+                                "icons/icon-1024.png"
+                            ]
+               }
+}

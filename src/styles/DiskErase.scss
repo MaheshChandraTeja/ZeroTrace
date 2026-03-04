@@ -1,0 +1,204 @@
+
+
+.page-disk-erase {
+  color: var(--text);
+  position: relative;
+  isolation: isolate;
+
+  container-type: inline-size;
+  container-name: diskErase;
+
+  --gap: 16px;
+  --card-radius: 18px;
+
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.10);
+  --danger-ring: rgba(220, 38, 38, 0.22);
+}
+
+
+.page-disk-erase::before {
+  content: "";
+  position: absolute;
+  inset: -26px -18px auto -18px;
+  height: 200px;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(75% 90% at 12% 18%, rgba(56, 189, 248, 0.08), transparent 62%),
+    radial-gradient(70% 80% at 92% 0%, rgba(220, 38, 38, 0.08), transparent 62%);
+}
+
+.page-disk-erase > * {
+  position: relative;
+  z-index: 1;
+}
+
+
+.page-disk-erase .columns {
+  margin: 0 !important;
+  display: grid !important;
+  grid-template-columns: minmax(360px, 520px) minmax(0, 1fr);
+  gap: var(--gap);
+  align-items: start;
+}
+
+.page-disk-erase .columns > .column {
+  padding: 0 !important;
+  width: auto !important;
+  flex: none !important;
+  min-width: 0;
+}
+
+@container diskErase (max-width: 1100px) {
+  .page-disk-erase .columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.page-disk-erase .card,
+.page-disk-erase .box,
+.page-disk-erase .disk-card,
+.page-disk-erase .config-card {
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.page-disk-erase .card-header {
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--card-border);
+}
+
+.page-disk-erase .card-header-title {
+  color: var(--text);
+  font-weight: 850;
+  letter-spacing: -0.01em;
+}
+
+.page-disk-erase .card-content {
+  padding: 14px;
+}
+
+
+.page-disk-erase .devices-card strong,
+.page-disk-erase .devices-card .table th,
+.page-disk-erase .devices-card .table td {
+  color: var(--text) !important;
+}
+
+
+.page-disk-erase .disk-list {
+  display: grid;
+  gap: 10px;
+  max-height: clamp(260px, 40dvh, 640px);
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+
+.page-disk-erase .disk-item {
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 12px;
+  background: linear-gradient(180deg, var(--surface-2), transparent 85%);
+  cursor: pointer;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease, transform 0.12s ease;
+}
+
+.page-disk-erase .disk-item:hover {
+  border-color: color-mix(in srgb, var(--accent) 26%, var(--card-border));
+  box-shadow: 0 16px 46px rgba(0, 0, 0, 0.22);
+  transform: translateY(-1px);
+}
+
+html[data-theme="dark"] .page-disk-erase .disk-item:hover {
+  box-shadow: 0 22px 56px rgba(0, 0, 0, 0.55);
+}
+
+.page-disk-erase .disk-item.is-active {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.14), rgba(56, 189, 248, 0.04));
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+}
+
+
+.page-disk-erase .input,
+.page-disk-erase .textarea,
+.page-disk-erase .select select {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.page-disk-erase .input:focus,
+.page-disk-erase .textarea:focus,
+.page-disk-erase .select select:focus {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+
+.page-disk-erase .summary,
+.page-disk-erase .confirm-panel {
+  border: 1px dashed color-mix(in srgb, var(--card-border) 70%, transparent);
+  border-radius: 16px;
+  padding: 14px;
+  background: linear-gradient(180deg, var(--surface-2), transparent 70%);
+}
+
+
+.page-disk-erase .button.is-danger,
+.page-disk-erase .erase-btn {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--danger) 88%, #ffffff 6%), var(--danger));
+  border-color: color-mix(in srgb, var(--danger) 70%, transparent);
+  color: #fff;
+  font-weight: 800;
+  border-radius: 12px;
+  box-shadow: 0 10px 26px rgba(220, 38, 38, 0.22);
+}
+
+.page-disk-erase .button.is-danger:hover,
+.page-disk-erase .erase-btn:hover {
+  filter: brightness(1.04);
+}
+
+.page-disk-erase .button.is-danger:focus-visible,
+.page-disk-erase .erase-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--danger-ring) !important;
+}
+
+
+.page-disk-erase .message.is-warning,
+.page-disk-erase .message.is-danger {
+  border-left: 3px solid rgba(220, 38, 38, 0.75);
+  background: linear-gradient(180deg, var(--danger-soft), rgba(220, 38, 38, 0.04));
+  border-radius: 16px;
+}
+
+
+.page-disk-erase .has-text-grey,
+.page-disk-erase .has-text-grey-light,
+.page-disk-erase .has-text-grey-lighter {
+  color: var(--muted) !important;
+}
+
+
+.page-disk-erase .empty,
+.page-disk-erase .has-text-centered.has-text-grey {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  color: var(--muted) !important;
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px dashed color-mix(in srgb, var(--card-border) 70%, transparent);
+  background: linear-gradient(180deg, var(--surface-2), transparent 70%);
+  text-align: center;
+}
+

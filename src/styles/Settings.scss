@@ -1,0 +1,17 @@
+
+
+.page-settings {
+  color: var(--text);
+
+  .settings-card {
+    background: var(--surface);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .settings-card + .settings-card { margin-top: 1rem; }
+
+  .label.is-small { color: var(--muted); }
+}
+

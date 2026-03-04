@@ -1,0 +1,130 @@
+{{!--
+  Template: certificate.hbs
+  Context: Attestation + {
+    public_key_hex: string,
+    signature_hex: string,
+    generated_utc: string
+  }
+  Fields used:
+    job_id, run_id, created_utc, algorithm, plan_fingerprint_b3,
+    audit.{row_count, first_ts, last_ts, digest_b3},
+    targets:[{kind,path,len}], passes:[string],
+    compliance:[{standard, clause, ref}]
+--}}
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>ZeroTrace Erasure Certificate</title>
+  <style>
+    :root {
+      --ink: #111827;        /* neutral-900 */
+      --muted: #6b7280;      /* neutral-500 */
+      --border: #e5e7eb;     /* neutral-200 */
+      --accent: #0ea5e9;     /* sky-500 */
+      --ok: #16a34a;         /* green-600 */
+    }
+    body {
+      margin: 18px 22px; color: var(--ink); font-size: 11px; line-height: 1.45;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    }
+    h2 { font-size: 14px; margin: 16px 0 8px 0; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+    .kv { border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+    .kv b { display: block; font-size: 10px; color: var(--muted); margin-bottom: 4px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { font-size: 10px; color: var(--muted); font-weight: 600; }
+    .small { font-size: 10px; color: var(--muted); }
+    .badge { display: inline-block; padding: 2px 6px; border: 1px solid var(--border); border-radius: 999px; font-size: 10px; }
+    .sig { border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-top: 8px; }
+    .ok { color: var(--ok); }
+    .section { margin-top: 14px; }
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  {{> header title="ZeroTrace Erasure Certificate"}}
+
+  <div class="grid">
+    <div class="kv"><b>Job ID</b><div class="mono">{{job_id}}</div></div>
+    <div class="kv"><b>Run ID</b><div class="mono">{{run_id}}</div></div>
+
+    <div class="kv"><b>Created (UTC)</b><div>{{created_utc}}</div></div>
+    <div class="kv"><b>Algorithm</b><div>{{algorithm}}</div></div>
+
+    <div class="kv"><b>Plan Fingerprint (BLAKE3)</b><div class="mono">{{plan_fingerprint_b3}}</div></div>
+    <div class="kv"><b>Audit Digest (BLAKE3)</b><div class="mono">{{audit.digest_b3}}</div></div>
+
+    <div class="kv"><b>Audit Rows</b><div>{{audit.row_count}}</div></div>
+    <div class="kv"><b>Audit Window</b><div class="small">
+      {{#if audit.first_ts}}{{audit.first_ts}}{{else}}-{{/if}} → {{#if audit.last_ts}}{{audit.last_ts}}{{else}}-{{/if}}
+    </div></div>
+  </div>
+
+  <div class="section">
+    <h2>Targets</h2>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Kind</th><th>Path</th><th>Size (bytes)</th></tr>
+      </thead>
+      <tbody>
+        {{#each targets}}
+          <tr>
+            <td class="small">{{@index}}</td>
+            <td><span class="badge">{{kind}}</span></td>
+            <td class="mono">{{path}}</td>
+            <td class="mono">{{#if len}}{{len}}{{else}}-{{/if}}</td>
+          </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Pass Sequence</h2>
+    <table>
+      <thead><tr><th>#</th><th>Pass</th></tr></thead>
+      <tbody>
+        {{#each passes}}
+          <tr><td class="small">{{@index}}</td><td class="mono">{{this}}</td></tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Compliance</h2>
+    {{#if compliance.length}}
+      <table>
+        <thead><tr><th>#</th><th>Standard</th><th>Clause</th><th>Ref</th></tr></thead>
+        <tbody>
+          {{#each compliance}}
+            <tr>
+              <td class="small">{{@index}}</td>
+              <td>{{standard}}</td>
+              <td class="mono">{{clause}}</td>
+              <td class="small">{{#if ref}}{{ref}}{{else}}-{{/if}}</td>
+            </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    {{else}}
+      <div class="small muted">No compliance citations attached.</div>
+    {{/if}}
+  </div>
+
+  <div class="section sig">
+    <h2>Signature</h2>
+    <div><b class="small">Public Key (Ed25519, hex)</b><div class="mono">{{public_key_hex}}</div></div>
+    <div style="margin-top:6px;"><b class="small">Signature (hex)</b><div class="mono">{{signature_hex}}</div></div>
+    <div class="small muted" style="margin-top:6px;">
+      Verify by computing the canonical Attestation JSON and verifying the Ed25519 signature with the public key above.
+    </div>
+  </div>
+
+</body>
+</html>

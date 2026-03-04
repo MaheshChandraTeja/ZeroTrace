@@ -1,0 +1,32 @@
+# Node / Vite
+node_modules/
+dist/
+dist-ssr/
+*.local
+*.log
+
+# Tauri (rust + output)
+src-tauri/target/
+src-tauri/.cargo/
+src-tauri/gen/
+src-tauri/**/.DS_Store
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Lockfiles (optional: keep in repo if you prefer reproducible builds)
+# pnpm-lock.yaml
+# yarn.lock
+# package-lock.json
+
+# Consolidated dependency payloads
+dependencies/
+# If you use Yarn Berry, keep only config & plugins:
+!dependencies/.yarn/
+!dependencies/.yarn/cache/.gitkeep
+!dependencies/.yarn/plugins/**

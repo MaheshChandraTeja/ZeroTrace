@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- CSP that’s dev-friendly for Tauri + Vite -->
+    <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self' tauri: asset: blob: data:;
+    style-src   'self' 'unsafe-inline';
+    img-src     'self' data: blob:;
+    font-src    'self' data:;
+    script-src  'self' 'unsafe-eval' 'wasm-unsafe-eval' 'inline-speculation-rules';
+    connect-src 'self' tauri: ws: http://localhost:* http://127.0.0.1:* http://ipc.localhost;
+    worker-src  'self' blob:;
+    ">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Infinity Erasure</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <!-- Vite entry that imports your App.vue, router, pinia, etc. -->
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

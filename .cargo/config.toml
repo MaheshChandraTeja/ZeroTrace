@@ -1,0 +1,3 @@
+[build]
+# Puts all Rust build outputs here: dependencies/tauri-target/...
+target-dir = "dependencies/tauri-target"

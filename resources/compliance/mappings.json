@@ -1,0 +1,105 @@
+{
+  "features": {
+    "NIST_CLEAR": [
+      { "standard": "NIST SP 800-88 Rev.1", "clause": "Clear (software overwrite)", "ref": "Sec. 2.3; Sec. 4.2 Verification", "weight": 1.0 },
+      { "standard": "PCI DSS v4.0", "clause": "Secure disposal of media", "ref": "Req. 9.4.1", "weight": 0.7 },
+      { "standard": "HIPAA Security Rule", "clause": "Device & Media Controls – Disposal", "ref": "45 CFR §164.310(d)(2)(i)", "weight": 0.7 },
+      { "standard": "GDPR", "clause": "Right to erasure; storage limitation", "ref": "Art. 17; Art. 5(1)(e)", "weight": 0.6 },
+      { "standard": "ISO/IEC 27001:2022", "clause": "Information deletion", "ref": "Annex A 8.10", "weight": 0.6 }
+    ],
+    "NIST_PURGE": [
+      { "standard": "NIST SP 800-88 Rev.1", "clause": "Purge (block erase/crypto erase/firmware)", "ref": "Sec. 2.3; Sec. 4.2 Verification", "weight": 1.0 },
+      { "standard": "PCI DSS v4.0", "clause": "Secure media destruction when no longer needed", "ref": "Req. 9.4.x", "weight": 0.6 },
+      { "standard": "GDPR", "clause": "Erasure of personal data", "ref": "Art. 17", "weight": 0.5 }
+    ],
+    "CRYPTO_ERASE": [
+      { "standard": "NIST SP 800-88 Rev.1", "clause": "Cryptographic Erase (CE)", "ref": "Sec. 2.3.2", "weight": 1.0 },
+      { "standard": "ISO/IEC 27001:2022", "clause": "Information deletion – cryptographic key retirement", "ref": "Annex A 8.10", "weight": 0.5 }
+    ],
+    "ATA_SECURE_ERASE": [
+      { "standard": "NIST SP 800-88 Rev.1", "clause": "Purge via vendor/firmware command", "ref": "Sec. 2.3, Sec. 4.3", "weight": 0.9 },
+      { "standard": "ATA/ACS", "clause": "SECURE ERASE UNIT", "ref": "ATA ACS-4 §7.7.1", "weight": 0.9 }
+    ],
+    "NVME_FORMAT": [
+      { "standard": "NIST SP 800-88 Rev.1", "clause": "Purge via firmware command", "ref": "Sec. 2.3", "weight": 0.8 },
+      { "standard": "NVM Express", "clause": "Format NVM / Sanitize", "ref": "NVMe 1.4 §5.2; Sanitize §8", "weight": 0.9 }
+    ],
+    "TRIM_DISCARD": [
+      { "standard": "NIST SP 800-88 Rev.1", "clause": "SSD purge using block erase/TRIM", "ref": "Sec. 2.3", "weight": 0.7 }
+    ],
+    "DOD_3PASS": [
+      { "standard": "DoD 5220.22-M", "clause": "Legacy multi-pass overwrite (withdrawn)", "ref": "Clearing & Sanitization Matrix (historical)", "weight": 0.6 }
+    ],
+    "VERIFY_PER_CHUNK": [
+      { "standard": "NIST SP 800-88 Rev.1", "clause": "Verification – sampling and full verification", "ref": "Sec. 4.2", "weight": 1.0 }
+    ],
+    "VERIFY_SAMPLE": [
+      { "standard": "NIST SP 800-88 Rev.1", "clause": "Verification – representative sampling", "ref": "Sec. 4.2", "weight": 0.9 }
+    ],
+    "VERIFY_FULL": [
+      { "standard": "NIST SP 800-88 Rev.1", "clause": "Verification – 100% verification", "ref": "Sec. 4.2", "weight": 0.9 }
+    ],
+    "BAD_SECTOR_REMAP": [
+      { "standard": "NIST SP 800-88 Rev.1", "clause": "Defects/Remapped sectors – limitations & alternatives", "ref": "Sec. 2.5; App. A", "weight": 0.7 }
+    ],
+    "AUDIT_LOGS_IMMUTABLE": [
+      { "standard": "GDPR", "clause": "Accountability principle", "ref": "Art. 5(2)", "weight": 0.6 },
+      { "standard": "PCI DSS v4.0", "clause": "Log and monitor all access", "ref": "Req. 10", "weight": 0.9 }
+    ],
+    "SNAPSHOT_PLAN_FINGERPRINT": [
+      { "standard": "NIST SP 800-88 Rev.1", "clause": "Documentation & media sanitization records", "ref": "Sec. 4.3", "weight": 0.6 }
+    ],
+    "HASH_MANIFEST_PRE": [
+      { "standard": "NIST SP 800-88 Rev.1", "clause": "Verification evidence / chain of custody", "ref": "Sec. 4.2–4.3", "weight": 0.6 }
+    ],
+    "HASH_MANIFEST_POST": [
+      { "standard": "NIST SP 800-88 Rev.1", "clause": "Post-sanitization verification evidence", "ref": "Sec. 4.2–4.3", "weight": 0.8 }
+    ],
+    "CERT_PDF_SIGNED": [
+      { "standard": "PCI DSS v4.0", "clause": "Maintain evidence/logs of security processes", "ref": "Req. 10.x", "weight": 0.6 },
+      { "standard": "ISO/IEC 27001:2022", "clause": "Documentation and records of security processes", "ref": "Annex A (management records)", "weight": 0.4 }
+    ]
+  },
+  "standards": [
+    {
+      "code": "NIST SP 800-88 Rev.1",
+      "name": "Guidelines for Media Sanitization",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-88r1.pdf"
+    },
+    {
+      "code": "PCI DSS v4.0",
+      "name": "Payment Card Industry Data Security Standard",
+      "url": "https://www.pcisecuritystandards.org/document_library"
+    },
+    {
+      "code": "HIPAA Security Rule",
+      "name": "45 CFR Part 164 Subpart C — Security",
+      "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C"
+    },
+    {
+      "code": "GDPR",
+      "name": "General Data Protection Regulation (EU) 2016/679",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+    },
+    {
+      "code": "ISO/IEC 27001:2022",
+      "name": "Information security, cybersecurity and privacy protection — ISMS requirements",
+      "url": "https://www.iso.org/standard/27001"
+    },
+    {
+      "code": "ATA/ACS",
+      "name": "ATA/ATAPI Command Set",
+      "url": "https://t13.org/"
+    },
+    {
+      "code": "NVM Express",
+      "name": "NVM Express Base Specification",
+      "url": "https://nvmexpress.org/specifications/"
+    },
+    {
+      "code": "DoD 5220.22-M",
+      "name": "National Industrial Security Program Operating Manual (historical)",
+      "url": "https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodm/522022m.pdf"
+    }
+  ]
+}

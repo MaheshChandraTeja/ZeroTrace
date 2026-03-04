@@ -1,0 +1,43 @@
+{
+  "name": "zerotrace-ui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ZeroTrace — Tauri v2 + Vue 3 minimal frontend",
+  "type": "module",
+  "scripts": {
+    "web:dev": "vite --config vite.config.ts",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@mdi/font": "^7.4.47",
+    "@tauri-apps/api": "^2.8.0",
+    "@tauri-apps/plugin-dialog": "^2.4.0",
+    "@tauri-apps/plugin-fs": "^2.4.2",
+    "@tauri-apps/plugin-shell": "^2.0.0",
+    "bulma": "^0.9.4",
+    "jspdf": "^2.5.1",
+    "nanoid": "^5.0.7",
+    "pinia": "^2.1.7",
+    "vue": "^3.4.38",
+    "vue-i18n": "^9.13.1",
+    "vue-router": "^4.3.2",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.8.4",
+    "@types/node": "^20.14.9",
+    "@vitejs/plugin-vue": "^5.1.2",
+    "cross-env": "^7.0.3",
+    "sass": "^1.77.5",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.0",
+    "vue-tsc": "^2.0.29"
+  },
+  "engines": {
+    "node": ">=18.16"
+  },
+  "packageManager": "pnpm"
+}
