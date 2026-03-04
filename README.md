@@ -245,7 +245,7 @@ https://www.kairais.com
 
 ## 📄 License
 
-Vyre is proprietary software.  
+ZeroTrace is proprietary software.  
 Third‑party dependencies are licensed under their respective terms and used in compliance.
 
 ---
