@@ -1,157 +1,251 @@
-# ZeroTrace
+<h1 align="center">ZeroTrace</h1>
 
-**Deterministic, verifiable, and compliance-grade data erasure.**
+<p align="center">
+  <b>Secure, verifiable data destruction for modern systems.</b><br/>
+  Local-first. Automation-friendly. Built for operators who need auditability.
+</p>
 
-ZeroTrace is a cross-platform secure erasure system designed to permanently destroy data at the file, volume, and device level—while producing auditable, standards-aligned proof of destruction. It combines a low-level Rust erasure engine with a modern, local-first desktop UI.
+<p align="center">
+  <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-blue">
+  <img alt="Language" src="https://img.shields.io/badge/language-C%2B%2B-00599C">
+  <img alt="Security" src="https://img.shields.io/badge/security-local--only-green">
+  <img alt="Focus" src="https://img.shields.io/badge/focus-secure%20data%20erasure-red">
+</p>
 
-Built for engineers, security teams, and compliance-driven environments where *“delete” is not enough*.
-
----
-
-## Why ZeroTrace
-
-Data erasure tools usually fall into one of two camps:
-- simple UI tools that hide what they’re doing, or  
-- low-level utilities that are powerful but unsafe and opaque.
-
-ZeroTrace is intentionally built in between.
-
-It exposes **exactly what is being erased, how it is erased, and how the result is verified**, without sacrificing usability or safety.
-
-Key principles:
-- **Determinism** – erasure plans are reproducible and snapshot-based  
-- **Verification** – erasure is measured, not assumed  
-- **Observability** – every operation is logged and auditable  
-- **Safety** – guardrails against accidental or irreversible mistakes  
+<p align="center">
+  <a href="#quick-start">Quick Start</a> •
+  <a href="#features">Features</a> •
+  <a href="#security-model">Security Model</a> •
+  <a href="#receipts-and-audit">Receipts</a> •
+  <a href="#cli">CLI</a> •
+  <a href="#roadmap">Roadmap</a>
+</p>
 
 ---
 
-## Research Motivation
+## What it does (and why you should care)
 
-Modern storage systems are increasingly opaque, heterogeneous, and stateful—yet data destruction is still treated as a best-effort operation with limited guarantees. This project explores **what it means for data erasure to be verifiable, reproducible, and formally reasoned about**, rather than implicitly trusted.
+Deleting a file usually means “remove the pointer.” The data often remains recoverable with forensic tooling.
 
-ZeroTrace is motivated by questions at the intersection of **systems engineering, storage reliability, security, and human-centered tooling**:
-- How can destructive operations be made deterministic and replayable?
-- What verification models meaningfully attest to physical and logical data removal?
-- How should erasure adapt to hardware behavior, thermals, and power constraints without compromising guarantees?
-- What does “auditability” mean for low-level system actions executed outside managed environments?
+**ZeroTrace** is a secure deletion engine that aims to leave **no recoverable trace** by combining controlled overwrites, metadata cleanup, and optional system-wide sanitization (free space, snapshots where applicable), with **verifiable receipts** for audit and compliance use.
 
-By treating erasure as an observable, snapshot-driven system with explicit verification semantics, ZeroTrace serves both as a practical tool and as a platform for studying trustworthy system behavior under irreversible operations.
+**Design goals**
+- Deterministic destruction workflows
+- Evidence you can audit: receipts, hashes, optional signatures
+- Local-first operation (no cloud dependency)
+- CLI-first ergonomics for automation, plus operator-friendly output
+- Guardrails to reduce “oops I nuked the wrong folder” incidents
+
+---
+
+## Quick Start
+
+> Replace the commands below with your actual binary name / build instructions if different.
+
+### 1) Build
+
+```bash
+# Example (adjust to your build system)
+mkdir -p build && cd build
+cmake ..
+cmake --build . --config Release
+```
+
+### 2) Verify it runs
+
+```bash
+zerotrace --help
+```
+
+### 3) Dry run first (seriously)
+
+```bash
+zerotrace shred "/path/to/sensitive" --recursive --dry-run
+```
 
 ---
 
 ## Features
 
-### Core Erasure
-- Disk erase and file shredder (dual-mode engine)
-- Secure free-space wiping
-- Cross-drive sanitization
-- Bad-sector detection and handling
-- Parallel erasure with controlled IO scheduling
+### Secure File & Directory Shredding
+- Multi-pass overwrite profiles
+- Recursive directory shredding
+- Filename and metadata noise (where supported)
+- NTFS Alternate Data Stream cleanup (Windows)
+- Optional post-overwrite deletion
+- Optional verification pass
 
-### Verification & Proof
-- Sample-based and full verification passes
-- Deterministic erase snapshots
-- Cryptographic hashing per pass
-- Visual verification matrices
-- Signed PDF erasure certificates
+### Free Space Sanitization
+- Controlled overwrite of free space to eliminate residual fragments
+- Filesystem-aware behavior (where supported)
+- Optional SSD/TRIM integration (storage-dependent)
+- Automatic wipe-artifact cleanup
 
-### Algorithms Supported
-- DoD 5220.22-M
-- Gutmann (35-pass)
-- NIST 800-88
-- ATA Secure Erase
-- Crypto Erase
-- Vendor-specific secure tools (where supported)
+### Snapshot / Shadow Copy Handling (Platform-dependent)
+- Detect snapshots where applicable
+- Optional purge workflows (requires appropriate privilege)
+- Dry-run planning to avoid accidental destruction
 
-### Intelligence & Safety
-- Thermal-aware and power-aware throttling
-- Adaptive erasure profiles (SSD vs HDD, laptop vs workstation)
-- Accidental delete protection (safe-lists, hold-to-confirm)
-- Background execution and job persistence
-
-### Operations & Compliance
-- Structured audit logs with rotation
-- SQLite-backed job history
-- Compliance mappings (NIST, GDPR, PCI-DSS, HIPAA references)
-- Report export (CSV, JSON, PDF)
-- Scheduled erasure jobs
+### Receipts & Audit Evidence
+- Canonical receipts (JSON)
+- SHA-256 integrity binding
+- Optional certificate-based signature support
+- Exportable audit report formats (HTML/PDF if available)
 
 ---
 
-## Architecture Overview
+## Built-in Erasure Algorithms
 
-ZeroTrace is a **local-first desktop application** built with a strict separation between UI, orchestration, and erasure logic.
+Choose the profile that matches your security/performance needs.
 
+| Profile | Description | Typical Use |
+|---|---|---|
+| Zero Fill | 1 pass overwrite | Speed-first sanitization |
+| NIST 800-88 | modern “clear” guidance (implementation-dependent) | Compliance-friendly default |
+| DoD 5220.22-M | legacy multi-pass | Higher assurance, slower |
+| Schneier 7-Pass | multi-pass strategy | High assurance, slowest |
 
-┌──────────────┐
-│   Vue 3 UI   │
-│  (Pinia)     │
-└──────┬───────┘
-       │ Typed IPC
-┌──────▼───────┐
-│   Tauri      │
-└──────┬───────┘
-       │
-┌──────▼───────┐
-│ Rust Engine  │
-│  (Tokio)     │
-└──────┬───────┘
-       │
-┌──────▼───────┐
-│ OS / Hardware│
-└──────────────┘
+> Note: Effectiveness depends on storage medium, filesystem behavior, caching, wear-leveling (SSDs), and OS constraints.
 
 ---
 
-## Erasure Workflow
+## Architecture
 
-1. **Scan** – Detect devices, paths, capacity, and risk signals  
-2. **Plan** – Select algorithm, passes, verification mode, profiles, and compliance targets  
-3. **Execute** – Parallel erasure with live progress and adaptive throttling  
-4. **Verify** – Perform verification passes and generate visual matrices  
-5. **Certify** – Issue signed erasure certificates and export reports  
+```text
+ZeroTrace
+ ├─ Core Engine
+ │   ├─ Secure Overwrite
+ │   ├─ Filesystem / Metadata Cleanup
+ │   ├─ Free Space Sanitization
+ │   └─ Verification
+ │
+ ├─ CLI Interface
+ │
+ └─ Receipts / Audit Pipeline
+     ├─ Canonical JSON
+     ├─ Hash binding (SHA-256)
+     ├─ Optional signatures
+     └─ Export (HTML/PDF if enabled)
+```
+
+---
+
+## CLI
+
+### Examples
+
+#### Shred a directory (recursive)
+```bash
+zerotrace shred "/sensitive-data" --recursive
+```
+
+#### Dry-run preview (safe planning)
+```bash
+zerotrace shred "/sensitive-data" --recursive --dry-run
+```
+
+#### Shred a single file
+```bash
+zerotrace shred "/records/report.pdf"
+```
+
+#### Wipe free space
+```bash
+zerotrace freespace "/"
+```
+
+#### Generate a receipt
+```bash
+zerotrace shred "/records" --receipt
+```
+
+---
+
+## Receipts and Audit
+
+Receipts are intended to answer:
+- What was targeted?
+- What policy/profile was used?
+- What was actually performed?
+- When did it happen?
+- Can the output be independently verified later?
+
+**Suggested receipt structure (example fields)**
+- job id, timestamp, operator context (optional)
+- target list (paths, sizes, volume identifiers)
+- erase profile and passes
+- per-item status
+- receipt hash (SHA-256)
+- optional signature + certificate chain
 
 ---
 
 ## Security Model
 
-- Local-only execution (no cloud dependency)
-- Strict Tauri capability allowlisting
-- No silent destructive actions
-- Explicit confirmation for irreversible operations
-- Append-only audit logs and timestamped certificates
+### Guardrails
+- **Dry-run** support to validate targets and actions
+- Explicit flags for destructive operations
+- Path validation (recommended: absolute paths)
+- Structured logs + receipts for post-op traceability
+
+### Threat Model (practical)
+ZeroTrace is built to reduce recoverable traces under typical forensic recovery attempts. It cannot “override physics”:
+- SSD wear-leveling and controller behavior can limit overwrite guarantees
+- Filesystems may keep copies, journals, or metadata remnants
+- OS caching, snapshot systems, and backups can preserve older versions
+
+When you need the highest assurance, pair secure erase with:
+- full-disk encryption + key destruction
+- verified secure-erase commands supported by the drive
+- controlled policy around snapshots/backups
 
 ---
 
-## Tech Stack
+## Comparison (because everyone secretly wants this)
 
-- **Frontend**: Vue 3, TypeScript, Pinia, Bulma, Vite  
-- **Desktop Runtime**: Tauri  
-- **Backend**: Rust, Tokio  
-- **Storage**: SQLite  
-- **Platforms**: Windows, Linux, macOS  
+| Tool | Multi-pass overwrite | Free-space wipe | Receipts / verification | Snapshot handling | Local-first |
+|---|---:|---:|---:|---:|---:|
+| **ZeroTrace** | ✅ | ✅ | ✅ | ✅ (platform-dependent) | ✅ |
+| `rm` / Explorer delete | ❌ | ❌ | ❌ | ❌ | ✅ |
+| `shred` (Linux) | ✅ | ⚠️ (separate steps) | ❌ | ❌ | ✅ |
+| `sdelete` (Windows) | ✅ | ✅ | ❌ | ❌ | ✅ |
+| BleachBit | ⚠️ | ✅ | ❌ | ❌ | ✅ |
 
----
-
-## Development Status
-
-ZeroTrace is under active development as a milestone-driven system focused on correctness, observability, and extensibility. The architecture is designed to support formal review, experimentation, and future research extensions.
+> This table is a “feature posture” comparison, not a security guarantee.
 
 ---
 
-## Authors
+## Contributing
 
+Contributions are welcome:
+- bug reports with reproduction steps
+- test cases (especially edge cases)
+- performance benchmarks
+- receipt spec improvements
+
+Suggested workflow:
+1. Fork
+2. Create a feature branch
+3. Add tests where possible
+4. Open a PR with a clear description
+
+---
+
+## 🏢 About
+
+**Built by**  
 **Mahesh Chandra Teja Garnepudi**  
-**Sagarika Srivastava**  
+**Sagarika Srivastava**
 
-Built at **Kairais Tech**
+**Organization**  
+**Kairais Tech**  
+https://www.kairais.com
 
 ---
 
-## License
+## 📄 License
 
-This project is currently private and research-grade.  
-Licensing details will be published at a later stage.
+Vyre is proprietary software.  
+Third‑party dependencies are licensed under their respective terms and used in compliance.
 
 ---
